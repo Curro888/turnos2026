@@ -1,7 +1,7 @@
 {
-  "name": "Libres Talleres EMT",
+  "name": "Libres Talleres",
   "short_name": "Libres Talleres",
-  "description": "Libres y turnos de talleres de la EMT",
+  "description": "Libres y turnos de talleres",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",
