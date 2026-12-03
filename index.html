@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="Libres Talleres">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#2563eb">
-<title>Libres Talleres EMT</title>
+<title>Libres Talleres</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -107,7 +107,7 @@ nav button{font-size:10px}
 </style>
 </head>
 <body>
-<header><div><h1>Libres Talleres</h1><p id="hsub">EMT</p></div></header>
+<header><div><h1>Libres Talleres</h1><p id="hsub"></p></div></header>
 <main id="main"><div id="spin">Cargando…</div></main>
 <nav id="nav" class="hide">
 <button data-t="cal" class="on"><span>📅</span>Calendario</button>
@@ -884,7 +884,7 @@ function vAj(){
   h+='<div class="card"><div style="font-weight:800">📊 Estadísticas</div><div class="small" style="margin:4px 0 8px">Tus días libres y horas trabajadas.</div><button class="btn fill" data-aj="stats" style="margin-top:0">Ver estadísticas</button></div>';
   h+='<div class="card"><div style="font-weight:800">🔔 Avisos</div><div class="small" style="margin:4px 0 8px">Te avisa cuando un compañero te pide un cambio, con la app abierta.</div><button class="btn" data-aj="avisos" style="margin-top:0">Activar avisos</button></div>';
   h+='<div class="card"><button class="btn" data-aj="dark" style="margin-top:0">'+(document.body.classList.contains('dark')?'☀️ Modo claro':'🌙 Modo oscuro')+'</button><button class="btn red" data-aj="salir">🚪 Cerrar sesión</button></div>';
-  h+='<div class="card small" style="text-align:center">Libres Talleres EMT · versión web para iPhone</div>';
+  h+='<div class="card small" style="text-align:center">Libres Talleres · versión web para iPhone</div>';
   $('main').innerHTML=h;
 }
 let EF=null,MF=null;
@@ -1161,7 +1161,7 @@ async function guardarCopia(){
     const id=String(S.miID);
     const [c,h,n]=await Promise.all([db.ref('cambios/'+id).once('value'),db.ref('historial2/'+id).once('value'),db.ref('notas/'+id).once('value')]);
     const txt='LIBRESEMT-COPIA\n'+JSON.stringify({v:1,id:id,fecha:new Date().toISOString(),cambios:c.val()||{},historial:h.val()||{},notas:n.val()||{}});
-    const nombre='Copia de seguridad Libres EMT.txt';
+    const nombre='Copia de seguridad Libres Talleres.txt';
     if(navigator.share&&(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||navigator.maxTouchPoints>1)){
       try{
         const fl=new File([txt],nombre,{type:'text/plain'});
