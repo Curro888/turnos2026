@@ -1,4 +1,4 @@
-const CACHE = 'libres-talleres-nuevo-v1';
+const CACHE = 'libres-talleres-nuevo-v2';
 self.addEventListener('install', e => {
     e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './datos.js', './manifest.json', './icon-192.png'])).then(() => self.skipWaiting()));
 });
