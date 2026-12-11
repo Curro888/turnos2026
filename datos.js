@@ -843,9 +843,9 @@ function _claveTurno(turno) {
     if (t === '80/20') return 't8020';
     if (t === '73/27MT') return 't7327mt';
     if (t === '80/20MT') return 't8020mt';
-    if (t === '66/33') return 't6633';
+    if (t === '66/33' || t === '66/33Avit.yLimpieza') return 't6633';
     if (t === '100/100') return 't100';
-    if (t === 'Asistenciacalle') return 'tasis';
+    if (t === 'Asistenciacalle' || t === 'GrúasAsistenciaenCalle') return 'tasis';
     return 't7327'; // 73/27 noche por defecto
 }
 
@@ -1110,7 +1110,7 @@ function getDiasEspeciales(year, grupo, turno) {
     return { subgrupo: sub, lrj };
 }
 
-const TURNOS_DISPONIBLES = ['73/27', '80/20', '73/27 MT', '80/20 MT', '66/33', '100/100', 'Asistencia calle'];
+const TURNOS_DISPONIBLES = ['73/27', '80/20', '73/27 MT', '80/20 MT', '66/33 Avit. y Limpieza', '100/100', 'Grúas Asistencia en Calle'];
 
 function esFestivo(year, mIdx, d) {
     const festivos = FESTIVOS[year] || FESTIVOS[2026];
