@@ -14,7 +14,7 @@
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-<script src="datos.js"></script>
+<script src="datos.js?v=32"></script>
 <style>
 /* Estilo igual que MadridEnRuta: limpio, blanco/negro, tarjetas de colores, azul como color principal */
 :root{--bg:#fff;--card:#F0F0F3;--text:#0f172a;--text2:#60646C;--bord:#E0E1E6;--pri:#2563eb;--pric:#dbeafe;
@@ -139,7 +139,7 @@ const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return 
 const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const DSEM=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 const SUBS=['A','B','C','D','E','F','G','H','I','J'];
-const TURNOS=['73/27','80/20','73/27 MT','80/20 MT'];
+const TURNOS=(window.TD&&TD.TURNOS_DISPONIBLES)||['73/27','80/20','73/27 MT','80/20 MT'];
 const SISTEMAS=[{id:'C',nombre:'Grupos',grupos:Array.from({length:50},(_,i)=>String(i+1))}];
 const ANIOS=[2026,2027];
 const VACIO={libres:Array(12).fill([]),subgrupo:Array(12).fill([]),lrj:Array(12).fill([])};
