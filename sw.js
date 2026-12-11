@@ -1,8 +1,8 @@
-const CACHE_NAME = 'turnos2026-v33';
+const CACHE_NAME = 'turnos2026-v34';
 const SHELL = [
     './',
     './index.html',
-    './datos.js?v=33',
+    './datos.js?v=34',
     './manifest.json',
     './icon-192.png',
     './icon-512.png',

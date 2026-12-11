@@ -865,7 +865,7 @@ function getGruposLibres(year) {
     return _cache[year];
 }
 
-function getDiasLibres(year, grupo, turno) {
+function _getDiasLibresBase(year, grupo, turno) {
     const k = _claveTurno(turno);
     if (_EXTRA[k]) return ((_EXTRA[k][year] || {})[grupo]) || {};
     const g = getGruposLibres(year);
@@ -1089,7 +1089,7 @@ const _ESP_2027 = {
 };
 
 // Devuelve { subgrupo: {mes:[días]}, lrj: {mes:[días]} } para pintar con color propio (solo existe en 2027).
-function getDiasEspeciales(year, grupo, turno) {
+function _getDiasEspecialesBase(year, grupo, turno) {
     const vacio = { subgrupo: {}, lrj: {} };
     const kx = _claveTurno(turno);
     if (_EXTRA_ESP[kx]) {
@@ -1185,6 +1185,52 @@ function esDiaLibre(esLibrePorTurno, cambio) {
     }
     return libre;
 }
-window.TD={getDiasLibres:getDiasLibres,getDiasEspeciales:getDiasEspeciales,TURNOS_DISPONIBLES:TURNOS_DISPONIBLES};
+
+// ===== Años sin calendario oficial (2028 en adelante): cálculo =====
+// Todos los grupos repiten cada 50 semanas (350 días) y cada grupo va una semana por delante
+// del anterior: en 2028 el grupo 1 empieza donde empezó el grupo 3 en 2027.
+// Cada día de un año futuro libra igual que el día de 2027 que cae un número exacto de ciclos antes.
+const ULTIMO_ANIO_OFICIAL = 2027;
+function esAnioCalculado(year) { return year > ULTIMO_ANIO_OFICIAL; }
+function _diaBase(year, m, d) {
+    const dia = 864e5, ciclo = 350 * dia;
+    const ini = Date.UTC(ULTIMO_ANIO_OFICIAL, 0, 1), fin = Date.UTC(ULTIMO_ANIO_OFICIAL, 11, 31);
+    let f = Date.UTC(year, m, d);
+    while (f > fin) f -= ciclo;
+    if (f < ini) f += ciclo;
+    const x = new Date(f);
+    return { m: x.getUTCMonth(), d: x.getUTCDate() };
+}
+function _proyectarMeses(base, year) {
+    // base: { mes: [días] } de 2027  ->  { mes: [días] } del año pedido
+    const out = {};
+    for (let m = 0; m < 12; m++) {
+        const n = new Date(Date.UTC(year, m + 1, 0)).getUTCDate();
+        const dias = [];
+        for (let d = 1; d <= n; d++) {
+            const b = _diaBase(year, m, d);
+            if ((base[b.m] || []).includes(b.d)) dias.push(d);
+        }
+        if (dias.length) out[m] = dias;
+    }
+    return out;
+}
+const _cacheProy = {};
+function getDiasLibres(year, grupo, turno) {
+    if (!esAnioCalculado(year)) return _getDiasLibresBase(year, grupo, turno);
+    const k = 'L|' + year + '|' + grupo + '|' + turno;
+    if (!_cacheProy[k]) _cacheProy[k] = _proyectarMeses(_getDiasLibresBase(ULTIMO_ANIO_OFICIAL, grupo, turno), year);
+    return _cacheProy[k];
+}
+function getDiasEspeciales(year, grupo, turno) {
+    if (!esAnioCalculado(year)) return _getDiasEspecialesBase(year, grupo, turno);
+    const k = 'E|' + year + '|' + grupo + '|' + turno;
+    if (!_cacheProy[k]) {
+        const b = _getDiasEspecialesBase(ULTIMO_ANIO_OFICIAL, grupo, turno);
+        _cacheProy[k] = { subgrupo: _proyectarMeses(b.subgrupo || {}, year), lrj: _proyectarMeses(b.lrj || {}, year) };
+    }
+    return _cacheProy[k];
+}
+window.TD={esAnioCalculado:esAnioCalculado,getDiasLibres:getDiasLibres,getDiasEspeciales:getDiasEspeciales,TURNOS_DISPONIBLES:TURNOS_DISPONIBLES};
 window.FESTIVOS=FESTIVOS;
 })();
