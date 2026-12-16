@@ -1,4 +1,4 @@
-const CACHE_NAME = 'turnos2026-v40';
+const CACHE_NAME = 'turnos2026-v41';
 const SHELL = [
     './',
     './index.html',
@@ -34,7 +34,7 @@ self.addEventListener('fetch', e => {
 
     // Recursos propios: Network-first, fallback a caché
     e.respondWith(
-        fetch(e.request).then(response => {
+        fetch(e.request.mode === 'navigate' ? e.request.url : e.request, { cache: 'no-cache' }).then(response => {
             if (response && response.status === 200) {
                 const clone = response.clone();
                 caches.open(CACHE_NAME).then(c => c.put(e.request, clone));
