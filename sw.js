@@ -1,4 +1,4 @@
-const CACHE_NAME = 'turnos2026-v56';
+const CACHE_NAME = 'turnos2026-v57';
 const SHELL = [
     './',
     './index.html',
